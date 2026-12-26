@@ -29,6 +29,14 @@ pip install numpy
 python3 smoke_test.py    # -> ALL PASS
 ```
 
+## Research decision · What would disqualify a strategy?
+
+The original close-only simulation hid the cost of trading within each bar. With simulated intrabar fills and costs, 17 of 18 parameter settings were negative. Selecting the best of those settings would give a single favorable result disproportionate weight.
+
+**Decision.** Record the number of trials, separate training and evaluation windows, and stress costs. For the surviving trend candidate, the paper evaluation also required comparison with a volatility-targeted benchmark. A positive absolute return alone would have accepted a candidate that lagged by 19.2 percentage points.
+
+**Verification boundary.** All 34 checks in [smoke_test.py](smoke_test.py) passed in a local run with NumPy 2.3.5 on revision [ab50e8f](https://github.com/DanielAPayne/edge-factory-showcase/commit/ab50e8f7da24f4f716533de9255d1fd25a7d2dce). They cover properties such as disjoint folds and breaker behavior. They do not reproduce the historical returns or establish future profitability.
+
 ## The point
 A validation pipeline is only honest if it can kill things you wanted to be true.
 This one rejected: a directional ML family (live-verified unprofitable), a
